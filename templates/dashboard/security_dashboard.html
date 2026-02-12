@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><title>Security Dashboard</title></head>
+<body>
+  <h1>Enterprise IAM Security Dashboard</h1>
+  <p>Active sessions: {{ active_sessions }}</p>
+
+  <h2>Top failed login identities</h2>
+  <ul>
+    {% for item in lockout_candidates %}
+      <li>{{ item.email_attempted }} - {{ item.total }}</li>
+    {% empty %}
+      <li>No failed login patterns.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Recent failed logins</h2>
+  <ul>
+    {% for event in failed_logins %}
+      <li>{{ event.created_at }} :: {{ event.email_attempted }} :: {{ event.ip_address }} :: {{ event.reason }}</li>
+    {% empty %}
+      <li>No failures.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
